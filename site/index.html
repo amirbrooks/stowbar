@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Keep prompts, snippets, notes, and temporary text close with a free, local-first clipboard shelf for macOS.">
+    <link rel="canonical" href="https://stowbar.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stowbar">
+    <meta property="og:title" content="Stowbar | A clipboard shelf for macOS">
+    <meta property="og:description" content="Keep useful text close. No account, analytics, or cloud sync.">
+    <meta property="og:url" content="https://stowbar.app/">
+    <meta property="og:image" content="https://stowbar.app/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stowbar | A clipboard shelf for macOS">
+    <meta name="twitter:description" content="Keep useful text close. No account, analytics, or cloud sync.">
+    <meta name="twitter:image" content="https://stowbar.app/assets/social-card.png">
+    <title>Stowbar | A clipboard shelf for macOS</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="wordmark" href="/" aria-label="Stowbar home">
+        <span class="mark" aria-hidden="true">S</span>
+        <span>Stowbar</span>
+      </a>
+      <a class="source-link" href="https://github.com/amirbrooks/stowbar">View source</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Free and open source for macOS</p>
+        <h1 id="hero-title">Keep useful text close while you move between apps.</h1>
+        <p class="lede">
+          Stowbar is a quiet clipboard shelf for prompts, snippets, and working
+          context. Shelf content stays on your Mac.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/amirbrooks/stowbar/releases/latest">
+            Download for macOS
+          </a>
+          <a class="button secondary" href="https://github.com/amirbrooks/stowbar">
+            View source
+          </a>
+        </div>
+        <p class="requirements">Requires macOS 14 or later.</p>
+      </section>
+
+      <section class="shelf-preview" aria-label="Stowbar clipboard shelf preview">
+        <div class="preview-toolbar">
+          <span class="preview-title">Clipboard shelf</span>
+          <span class="preview-shortcut" aria-label="Control Option Command V">⌃⌥⌘V</span>
+        </div>
+        <article class="preview-item">
+          <span class="item-label">Prompt</span>
+          <p>Keep the implementation note and verification command together.</p>
+          <span class="item-meta">Pinned</span>
+        </article>
+        <article class="preview-item muted">
+          <span class="item-label">Snippet</span>
+          <p>Temporary context stays close without becoming permanent clutter.</p>
+          <span class="item-meta">Stored locally</span>
+        </article>
+      </section>
+
+      <section class="principles" aria-labelledby="principles-title">
+        <div>
+          <p class="eyebrow">Simple by design</p>
+          <h2 id="principles-title">A shelf, not another account.</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Local-first</dt>
+            <dd>Your shelf is stored in SQLite on your Mac.</dd>
+          </div>
+          <div>
+            <dt>Fast to reach</dt>
+            <dd>Open it from the menu bar or a configurable global shortcut.</dd>
+          </div>
+          <div>
+            <dt>Works with scripts</dt>
+            <dd>Use the bundled CLI from the terminal or your local coding tools.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">Private by default</p>
+        <h2 id="privacy-title">No account. No analytics. No cloud sync.</h2>
+        <p>
+          Stowbar reads the clipboard only when you ask it to stash something.
+          Its source is available to inspect, modify, and build under the MIT License.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Stowbar</span>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/amirbrooks/stowbar/blob/main/LICENSE">MIT License</a>
+        <a href="https://github.com/sponsors/amirbrooks">Support Stowbar</a>
+      </nav>
+    </footer>
+  </body>
+</html>

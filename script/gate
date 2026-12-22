@@ -1,0 +1,212 @@
+#!/usr/bin/env bash
+# Stowbar release gate. Run ./script/gate before every merge and release.
+# Needs ripgrep (rg) on PATH. Does not sign, notarise or publish anything.
+# Prints one PASS/FAIL/WARN/SKIP table, finishes with "gate: PASS|FAIL (...)", and exits non-zero on FAIL.
+# Each command runs under bash -euo pipefail, so a failure anywhere in a pipe, list or multi-line command fails its step.
+set -uo pipefail
+
+GATE_ROOT="${GATE_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+cd "$GATE_ROOT" || { echo "gate: FAIL (cannot enter $GATE_ROOT)"; exit 1; }
+
+# --- Repo configuration (override via env) ---
+# Optional pre-build checks (skipped cleanly if left empty).
+GATE_LINT_CMD="${GATE_LINT_CMD:-}"
+GATE_TYPECHECK_CMD="${GATE_TYPECHECK_CMD:-}"
+
+# Core build and test commands (set for your repo, e.g. "pnpm build" and "pnpm test").
+# At least one is required: with both empty the gate FAILs as unconfigured.
+GATE_BUILD_CMD="${GATE_BUILD_CMD:-swift build -c release}"
+GATE_TEST_CMD="${GATE_TEST_CMD:-swift test}"
+
+# Optional extra checks: newline-separated "step-name::command" entries.
+GATE_EXTRA_STEPS="${GATE_EXTRA_STEPS:-verify-bundle::./script/build_and_run.sh --verify
+public-safety::./script/check_public_safety.sh
+project-identity::./script/check_project_identity.sh
+site::./script/check_site.sh}"
+
+# Optional build freshness check: repo-relative path to a build artefact (e.g. "dist/index.html" or "out/index.html").
+# When set, fails closed if the artefact is missing or older than any tracked or untracked non-ignored source file.
+GATE_BUILD_MARKER="${GATE_BUILD_MARKER:-}"
+
+# Optional copy-check command (e.g. a copy or voice linter).
+# Findings WARN by default; set GATE_STRICT_COPY=1 (or true/yes) to fail on findings.
+# Without GATE_BUILD_MARKER, copy-check runs only after GATE_BUILD_CMD passed in this same run.
+# Any tool crash, missing binary or unexpected output always FAILs.
+GATE_COPY_CMD="${GATE_COPY_CMD:-}"
+GATE_COPY_LABEL="${GATE_COPY_LABEL:-copy-check}"
+# Regex matched against the last non-empty line of copy-check output to identify a clean findings exit
+# (matches "<N> findings in ..." or "<N> finding(s) ...").
+GATE_COPY_FINDINGS_RE="${GATE_COPY_FINDINGS_RE:-^[1-9][0-9]* findings?([[:space:]]|$)}"
+# Optional precheck command to verify the copy tool starts (e.g. "python3 /path/to/copy_check.py --help").
+GATE_COPY_PRECHECK_CMD="${GATE_COPY_PRECHECK_CMD:-}"
+# Optional word required in precheck output; if absent, copy-check is recorded as SKIP.
+GATE_COPY_PRECHECK_GREP="${GATE_COPY_PRECHECK_GREP:-}"
+
+logs="$(mktemp -d "${TMPDIR:-/tmp}/repo-gate.XXXXXX")"
+rows=()
+failed=0
+notes=""
+
+record() {
+  rows+=("$(printf '%-20s %-5s %s' "$1" "$2" "$3")")
+  [ "$2" != FAIL ] || failed=1
+  case "$2" in
+    WARN|SKIP) notes="$notes, $1 $2" ;;
+  esac
+}
+
+# Every configured command runs with errexit and pipefail, so "pnpm test | tee log",
+# "pnpm lint; pnpm test" and multi-line commands fail when any part fails.
+# stdin is /dev/null: GATE_EXTRA_STEPS is read from a heredoc, so a step that reads stdin (ssh, for example)
+# would otherwise consume the remaining entries and they would silently never run.
+run_cmd() {
+  bash -euo pipefail -c "$1" </dev/null
+}
+
+strict_copy() {
+  case "$(printf '%s' "${GATE_STRICT_COPY:-0}" | tr '[:upper:]' '[:lower:]')" in
+    1|true|yes) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+step() {
+  local name="$1"; shift
+  local start=$SECONDS
+  if "$@" >"$logs/$name.log" 2>&1; then
+    record "$name" PASS "$((SECONDS - start))s"
+    return 0
+  else
+    record "$name" FAIL "$((SECONDS - start))s, log $logs/$name.log"
+    echo "--- $name failed, last 40 lines:"
+    tail -n 40 "$logs/$name.log"
+    return 1
+  fi
+}
+
+# Build artefact must exist and be newer than every tracked or untracked non-ignored source file.
+# Fails closed without git or when no source files are listed.
+build_is_fresh() {
+  local marker="$GATE_BUILD_MARKER"
+  [ -f "$marker" ] || { echo "$marker missing"; return 1; }
+  local list newer
+  list="$logs/source-files"
+  git ls-files -z -co --exclude-standard >"$list" || { echo "git ls-files failed; cannot prove $marker is fresh"; return 1; }
+  [ -s "$list" ] || { echo "no source files listed; cannot prove $marker is fresh"; return 1; }
+  newer="$(xargs -0 sh -c 'marker="$1"; shift; for f; do [ "$f" = "$marker" ] && continue; [ -f "$f" ] && [ "$f" -nt "$marker" ] && echo "$f"; done' sh "$marker" <"$list" | head -n 5)"
+  [ -z "$newer" ] || { echo "newer than $marker:"; echo "$newer"; return 1; }
+}
+
+# A gate with no build and no test command must not pass.
+if [ -z "$GATE_BUILD_CMD" ] && [ -z "$GATE_TEST_CMD" ]; then
+  record config FAIL "set GATE_BUILD_CMD or GATE_TEST_CMD in script/gate (the gate is unconfigured)"
+  echo "--- gate is unconfigured: set GATE_BUILD_CMD and/or GATE_TEST_CMD in script/gate"
+fi
+
+if [ -n "$GATE_LINT_CMD" ]; then
+  step lint run_cmd "$GATE_LINT_CMD"
+fi
+
+if [ -n "$GATE_TYPECHECK_CMD" ]; then
+  step typecheck run_cmd "$GATE_TYPECHECK_CMD"
+fi
+
+build_ok=0
+if [ -n "$GATE_BUILD_CMD" ]; then
+  if step build run_cmd "$GATE_BUILD_CMD"; then
+    build_ok=1
+  fi
+else
+  record build SKIP "GATE_BUILD_CMD not set"
+fi
+
+if [ -n "$GATE_TEST_CMD" ]; then
+  step tests run_cmd "$GATE_TEST_CMD"
+else
+  record tests SKIP "GATE_TEST_CMD not set"
+fi
+
+if [ -n "$GATE_EXTRA_STEPS" ]; then
+  while IFS= read -r entry; do
+    [ -n "$entry" ] || continue
+    extra_name="${entry%%::*}"
+    extra_cmd="${entry#*::}"
+    if [ -z "$extra_name" ] || [ "$extra_name" = "$entry" ] || [ -z "$extra_cmd" ]; then
+      record extra-step FAIL "malformed GATE_EXTRA_STEPS entry (expected name::cmd)"
+    else
+      step "$extra_name" run_cmd "$extra_cmd"
+    fi
+  done <<EOF
+$GATE_EXTRA_STEPS
+EOF
+fi
+
+# Copy-check needs a build from this run: with a marker, the marker must be fresh; without one,
+# GATE_BUILD_CMD must have passed above.
+fresh_ok=0
+if [ -n "$GATE_BUILD_MARKER" ]; then
+  if [ -n "$GATE_BUILD_CMD" ] && [ "$build_ok" != 1 ]; then
+    record build-fresh SKIP "build failed"
+  elif step build-fresh build_is_fresh; then
+    fresh_ok=1
+  fi
+elif [ "$build_ok" = 1 ]; then
+  fresh_ok=1
+fi
+
+# Copy-check: SKIP when unconfigured, missing fresh build, or precheck lacks required command.
+# Findings WARN by default; GATE_STRICT_COPY=1|true|yes makes findings FAIL.
+# Any crash, non-findings error or exit >= 126 always FAILs.
+if [ -z "$GATE_COPY_CMD" ]; then
+  record copy-check SKIP "GATE_COPY_CMD not set"
+elif [ "$fresh_ok" != 1 ]; then
+  record copy-check SKIP "no fresh build in this run"
+else
+  copy_precheck_ok=1
+  if [ -n "$GATE_COPY_PRECHECK_CMD" ]; then
+    if ! run_cmd "$GATE_COPY_PRECHECK_CMD" >"$logs/copy-check-precheck.log" 2>&1; then
+      copy_precheck_ok=0
+      record copy-check FAIL "$GATE_COPY_LABEL precheck failed, log $logs/copy-check-precheck.log"
+      echo "--- copy-check precheck failed, last 20 lines:"
+      tail -n 20 "$logs/copy-check-precheck.log"
+    elif [ -n "$GATE_COPY_PRECHECK_GREP" ] && ! grep -qw "$GATE_COPY_PRECHECK_GREP" "$logs/copy-check-precheck.log"; then
+      copy_precheck_ok=0
+      record copy-check SKIP "$GATE_COPY_LABEL lacks $GATE_COPY_PRECHECK_GREP"
+    fi
+  fi
+
+  if [ "$copy_precheck_ok" = 1 ]; then
+    run_cmd "$GATE_COPY_CMD" >"$logs/copy-check.log" 2>&1
+    copy_rc=$?
+    if [ "$copy_rc" -eq 0 ]; then
+      record copy-check PASS "$GATE_COPY_LABEL"
+    else
+      last_line="$(awk 'NF { line = $0 } END { print line }' "$logs/copy-check.log")"
+      if [ "$copy_rc" -ge 126 ] || strict_copy || ! printf '%s\n' "$last_line" | grep -Eq "$GATE_COPY_FINDINGS_RE"; then
+        record copy-check FAIL "$GATE_COPY_LABEL (exit $copy_rc), log $logs/copy-check.log"
+        echo "--- copy-check failed, last 40 lines:"
+        tail -n 40 "$logs/copy-check.log"
+      else
+        record copy-check WARN "$GATE_COPY_LABEL, findings in $logs/copy-check.log (GATE_STRICT_COPY=1 to fail)"
+      fi
+    fi
+  fi
+fi
+
+echo
+printf '%-20s %-5s %s\n' STEP RESULT DETAIL
+if [ "${#rows[@]}" -gt 0 ]; then
+  printf '%s\n' "${rows[@]}"
+fi
+if [ "$failed" != 0 ]; then
+  if [ -n "$notes" ]; then
+    echo "gate: FAIL (${notes#, })"
+  else
+    echo "gate: FAIL"
+  fi
+elif [ -n "$notes" ]; then
+  echo "gate: PASS (${notes#, })"
+else
+  echo "gate: PASS"
+fi
+exit "$failed"
