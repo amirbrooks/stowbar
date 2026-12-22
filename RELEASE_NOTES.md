@@ -39,4 +39,4 @@ them, run this in Terminal before you replace the old version:
 ```
 
 That turns off expiry for everything until you change it back in Settings. Restore
-anything you want to keep before you do.
+and pin anything you want to keep before you do.

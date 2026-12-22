@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Stowbar command line</title>
+    <meta
+      name="description"
+      content="stowbarctl comes with Stowbar. List, stash, pin and copy text from the terminal, scripts and coding agents."
+    />
+    <link rel="canonical" href="https://stowbar.app/command-line/" />
+    <meta property="og:url" content="https://stowbar.app/command-line/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stowbar" />
+    <meta property="og:title" content="The Stowbar command line" />
+    <meta
+      property="og:description"
+      content="stowbarctl comes with Stowbar. List, stash, pin and copy text from the terminal, scripts and coding agents."
+    />
+    <meta property="og:image" content="https://stowbar.app/assets/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon-64.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icon-256.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-at="command-line">
+    <header>
+      <a class="name" href="/"
+        ><svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect class="blk" x="2.500" y="5" width="8.500" height="8.500" rx="1.800" />
+          <rect x="2.500" y="16" width="19" height="3.500" rx="1.400" /></svg
+        >Stowbar</a
+      ><a class="opt" href="/command-line/" aria-current="page">Command line</a
+      ><a class="opt" href="/privacy/">Privacy</a><span class="sp"></span><a href="/download/">Download</a>
+    </header>
+    <main>
+      <section class="page">
+        <h1>Command line</h1>
+        <p class="lead">stowbarctl comes inside the app and uses the same shelf.</p>
+        <h2>Set it up</h2>
+        <p>Add this line to your <code>~/.zshrc</code>, then open a new terminal window.</p>
+        <div class="code">
+          <pre id="c1" tabindex="0">
+alias stowbarctl="/Applications/Stowbar.app/Contents/MacOS/stowbarctl"</pre
+          >
+          <button type="button" data-copy="#c1">Copy</button>
+        </div>
+        <h2>Examples</h2>
+        <p>Add <code>--json</code> when a script or an agent will read the answer.</p>
+        <div class="code">
+          <pre id="c2" tabindex="0">git diff | stowbarctl put --stdin</pre>
+          <button type="button" data-copy="#c2">Copy</button>
+        </div>
+        <div class="code">
+          <pre id="c3" tabindex="0">cat address.txt | stowbarctl put --stdin --pin</pre>
+          <button type="button" data-copy="#c3">Copy</button>
+        </div>
+        <div class="code">
+          <pre id="c4" tabindex="0">
+cat prompt.md | stowbarctl put --kind prompt --title "Client update" --stdin</pre
+          >
+          <button type="button" data-copy="#c4">Copy</button>
+        </div>
+        <div class="code">
+          <pre id="c5" tabindex="0">stowbarctl list --filter prompts --json</pre>
+          <button type="button" data-copy="#c5">Copy</button>
+        </div>
+        <h2>Commands</h2>
+        <table>
+          <tbody>
+            <tr>
+              <td><code>list</code></td>
+              <td>Show what’s on the shelf. Narrow it with <code>--filter</code> and pinned, prompts, examples or notes.</td>
+            </tr>
+            <tr>
+              <td><code>put</code></td>
+              <td>Save some text. Use <code>--stdin</code> for anything long, and <code>--pin</code> to keep it.</td>
+            </tr>
+            <tr>
+              <td><code>get</code></td>
+              <td>Print one item.</td>
+            </tr>
+            <tr>
+              <td><code>edit</code></td>
+              <td>Replace the text of an item.</td>
+            </tr>
+            <tr>
+              <td><code>copy</code></td>
+              <td>Put an item back on your clipboard.</td>
+            </tr>
+            <tr>
+              <td><code>pin, unpin</code></td>
+              <td>Keep an item, or let it follow the normal clean-up.</td>
+            </tr>
+            <tr>
+              <td><code>metadata</code></td>
+              <td>Set the type, title, tags or number, or have it open as a floating note when Stowbar next starts.</td>
+            </tr>
+            <tr>
+              <td><code>delete</code></td>
+              <td>Delete one item.</td>
+            </tr>
+            <tr>
+              <td><code>clear --unpinned</code></td>
+              <td>Delete everything that isn’t pinned, a prompt or in a group.</td>
+            </tr>
+            <tr>
+              <td><code>archive</code></td>
+              <td>List, read, restore or delete older items.</td>
+            </tr>
+            <tr>
+              <td><code>config</code></td>
+              <td>Read or change how many items to keep, and for how long.</td>
+            </tr>
+            <tr>
+              <td><code>health</code></td>
+              <td>Check that the shelf works, and where it’s stored.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="/download/">Download</a><a href="/command-line/" aria-current="page">Command line</a
+        ><a href="/privacy/">Privacy</a><a href="/whats-new/">What’s new</a
+        ><a href="https://github.com/amirbrooks/stowbar">Source code</a
+        ><a href="https://github.com/sponsors/amirbrooks">Support Stowbar</a>
+      </nav>
+      <span class="sp"></span
+      ><span>Made in Melbourne by <a href="https://amirbrooks.com.au">Amir Brooks</a></span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
