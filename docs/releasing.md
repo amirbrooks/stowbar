@@ -98,6 +98,13 @@ STOWBAR_PUBLIC_RELEASE_CONFIRMED="PUBLISH PUBLIC STOWBAR" \
 `STOWBAR_SIGN_IDENTITY` matches the certificate by name. Without it,
 `package_app.sh` signs ad hoc and refuses to notarise.
 
+## Publishing the website
+
+Put `site/` online only after the release exists, because its Download button needs
+`Stowbar.dmg`. The host has to apply `_headers` and `_redirects` and serve
+`404.html` for missing pages. Then check the Download button, the demo and a missing
+page on the live address.
+
 ## What the publisher refuses
 
 `script/publish_release.sh` refuses to:

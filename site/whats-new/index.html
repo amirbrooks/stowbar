@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What’s new in Stowbar</title>
+    <meta name="description" content="What changed in each version of Stowbar." />
+    <link rel="canonical" href="https://stowbar.app/whats-new/" />
+    <meta property="og:url" content="https://stowbar.app/whats-new/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stowbar" />
+    <meta property="og:title" content="What’s new in Stowbar" />
+    <meta property="og:description" content="What changed in each version of Stowbar." />
+    <meta property="og:image" content="https://stowbar.app/assets/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon-64.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icon-256.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-at="whats-new">
+    <header>
+      <a class="name" href="/"
+        ><svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect class="blk" x="2.500" y="5" width="8.500" height="8.500" rx="1.800" />
+          <rect x="2.500" y="16" width="19" height="3.500" rx="1.400" /></svg
+        >Stowbar</a
+      ><a class="opt" href="/command-line/">Command line</a><a class="opt" href="/privacy/">Privacy</a
+      ><span class="sp"></span><a href="/download/">Download</a>
+    </header>
+    <main>
+      <section class="page">
+        <h1>What’s new</h1>
+        <h2>0.3.0</h2>
+        <ul class="do">
+          <li><b>Free and open source.</b> Every feature is included, with no licence key.</li>
+          <li><b>A new look.</b> Your text sits on simple cards in groups you name.</li>
+          <li><b>Prompt picker.</b> Press <kbd>⌃⌥⌘P</kbd> to find a prompt from any app.</li>
+          <li><b>Copy Together.</b> Pick several cards and paste them as one.</li>
+          <li><b>Undo.</b> Delete a card and bring it back if you change your mind.</li>
+          <li><b>Formatting.</b> Headings, lists, links and code from web pages are kept as Markdown.</li>
+          <li><b>Blanks.</b> <code>{{client}}</code> is highlighted, so you can see what to fill in.</li>
+          <li><b>Clearing.</b> Expired text now goes while Stowbar is open, without waiting for a change.</li>
+        </ul>
+        <h2>Before you update</h2>
+        <p>
+          If you already have Stowbar, quit it from its menu, then drag this version to Applications and
+          choose <b>Replace</b>. Your shelf, pins and settings stay.
+        </p>
+        <p>
+          Archived text now expires as well. If yours clears after 24 hours or 7 days, older archived text is
+          deleted when 0.3.0 first opens. To keep it, quit Stowbar and run this in Terminal before you replace
+          it. It stops anything clearing.
+        </p>
+        <div class="code">
+          <pre id="w1" tabindex="0">
+/Applications/Stowbar.app/Contents/MacOS/stowbarctl config set --retention until-deleted</pre
+          >
+          <button type="button" data-copy="#w1">Copy</button>
+        </div>
+        <p>
+          Before you choose a time in Settings again, restore and pin the archived text you want to keep.
+          <a href="/command-line/">See the commands</a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="/download/">Download</a><a href="/command-line/">Command line</a
+        ><a href="/privacy/">Privacy</a><a href="/whats-new/" aria-current="page">What’s new</a
+        ><a href="https://github.com/amirbrooks/stowbar">Source code</a
+        ><a href="https://github.com/sponsors/amirbrooks">Support Stowbar</a>
+      </nav>
+      <span class="sp"></span
+      ><span>Made in Melbourne by <a href="https://amirbrooks.com.au">Amir Brooks</a></span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

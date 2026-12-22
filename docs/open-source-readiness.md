@@ -47,5 +47,7 @@ agrees:
   licences it bundles). Its licence ships inside the app. SQLite is the copy that
   ships with macOS.
 - `Resources/AppIcon.icns` is drawn by `script/generate_app_icon.swift`. The
-  site icon and social card were made for the project. No third-party artwork
-  or fonts are bundled.
+  site icon and social card were made for the project.
+- The website uses five CC0 photos, listed with their sources in
+  `docs/site-photos.md`, and the Instrument Sans font under the SIL Open Font
+  License (`site/fonts/OFL.txt`). Neither is part of the app.

@@ -4,6 +4,11 @@ Stowbar is a free, local-first clipboard shelf for macOS. Keep prompts,
 snippets, notes, and temporary working text close, then copy them back when you
 need them.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/shelf-dark.png">
+  <img src="docs/images/shelf-light.png" width="720" alt="The Stowbar window, with saved text on cards in named groups">
+</picture>
+
 There is no account, licence key, subscription, analytics service, or cloud
 sync. Stowbar stores shelf content in SQLite on your Mac. The only network
 request it makes on its own is the Sparkle update check against GitHub Releases,
@@ -20,7 +25,7 @@ menu-bar icon or press Control–Option–Command–V to open the shelf. All ver
 are on [GitHub Releases](https://github.com/amirbrooks/stowbar/releases).
 
 Copy some text and choose **Stash Clipboard**, or press
-Control–Option–Command–C. Pin anything you want to keep. Both shortcuts can be
+Control–Option–Command–C. Pin anything you want to keep. Every shortcut can be
 changed or disabled in Settings.
 
 Click any card to copy it. To paste several at once, pick the circles beside
