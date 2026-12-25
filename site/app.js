@@ -452,7 +452,7 @@
           i.group === 'Prompts' &&
           (i.title + ' ' + i.text).toLowerCase().includes(q.trim().replace(/^#/, '').toLowerCase()),
       );
-    el.innerHTML = `<label class="pf">${ic('find')}<input type="text" id="pk" placeholder="Search by title, text or #tag" aria-label="Search prompts" autocomplete="off" spellcheck="false"></label><div class="pm"><div class="pl" role="listbox" aria-label="Prompts"></div><div class="pv" aria-label="Preview"></div></div><div class="pt"><span>↑↓ Choose</span><span class="sp"></span><span class="st" role="status"></span><button type="button" class="pb" data-c>Copy ↩</button></div>`;
+    el.innerHTML = `<label class="pf">${ic('find')}<input type="text" id="pk" placeholder="Search by title, text or #tag" aria-label="Search prompts" autocomplete="off" spellcheck="false"></label><div class="pm"><div class="pl" role="listbox" aria-label="Prompts"></div><div class="pv" aria-label="Preview"></div></div><div class="pt"><span>↑↓ Choose</span><span class="sp"></span><span class="st" role="status"></span><button type="button" class="pb" data-c>Copy ↩\uFE0E</button></div>`;
     const inp = $('input', el),
       draw = () => {
         const l = L();

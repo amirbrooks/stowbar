@@ -41,4 +41,4 @@ A rename is a release migration, not a text-only edit. Before publishing it:
 
 Never infer a deployment target from a hostname or an old note. Record the
 verified source repository, branch or immutable image, and health check before
-authorizing an external cutover.
+authorising an external cutover.

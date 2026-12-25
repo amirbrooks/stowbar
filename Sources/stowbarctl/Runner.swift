@@ -94,7 +94,7 @@ struct Runner {
           stowbarctl archive delete <id> [--json]
           stowbarctl archive clear [--json]
           stowbarctl config get [--json]
-          stowbarctl config set --max-unpinned-items <count> [--retention until-deleted|one-day|seven-days] [--json]
+          stowbarctl config set [--max-unpinned-items <count>] [--retention until-deleted|one-day|seven-days] [--json]
         """
     }
 }
