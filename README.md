@@ -119,7 +119,7 @@ stowbarctl health --json
 ```
 
 See [Local automation](docs/local-automation-architecture.md) for commands,
-JSON behavior, and the storage boundary.
+JSON behaviour, and the storage boundary.
 
 ## Build from source
 

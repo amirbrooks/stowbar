@@ -47,12 +47,12 @@ been edited or pinned by another process before removing it.
 
 - `StowbarCore` owns models, validation, persistence, retention, and commands.
 - `StowbarApp` owns the menu-bar interface, windows, clipboard access, and
-  refresh behavior.
+  refresh behaviour.
 - `stowbarctl` is a thin shell and JSON adapter over the core command layer.
 
 External clients should invoke `stowbarctl`; they should not read or write the
 SQLite database directly. This preserves migrations, validation, concurrency,
-and archive behavior.
+and archive behaviour.
 
 Stowbar does not run a local HTTP server or daemon. It does not distribute an
 automation token and does not expose a network port. App Intents, XPC, custom
