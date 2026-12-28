@@ -98,13 +98,7 @@
       const L = this.live()
           .filter((i) => (i.title + ' ' + i.text + ' ' + i.group).toLowerCase().includes(q))
           .sort((a, b) => b.t - a.t),
-        G = [
-          'Prompts',
-          ...[...new Set(this.items.map((i) => i.group))]
-            .filter((g) => g !== 'Prompts' && g !== 'Unsorted')
-            .sort(),
-          'Unsorted',
-        ];
+        G = this.groups();
       return [
         ['Pinned', L.filter((i) => i.pin).sort((a, b) => a.num - b.num)],
         ...G.map((g) => [g, L.filter((i) => !i.pin && i.group === g)]),
